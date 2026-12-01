@@ -1,0 +1,125 @@
+title: 'Video 21: Unit 5 - VLSI (poora unit)'
+scenes:
+- head: VLSI kya hai?
+  viz: flow
+  steps:
+  - 'SSI: < 100 transistors'
+  - 'MSI: 100 - 1,000'
+  - 'LSI: 1,000 - 1 lakh'
+  - 'VLSI: 1 lakh - 1 crore'
+  - 'ULSI: 1 crore se zyada'
+  say: नमस्ते! आज हम पूरा Unit 5, यानी VLSI, एक ही video में सीखेंगे। VLSI का मतलब है Very Large Scale Integration। सोचो एक पूरा शहर, जिसमें लाखों घर और सड़कें हैं, और वो सब एक नाखून जितनी चिप पर बना है। इस चिप में लाखों से करोड़ों transistors और उन्हें जोड़ने वाली wires होती हैं। Moore का law कहता है कि हर लगभग दो साल में transistors की गिनती double हो जाती है।
+  lines:
+  - VLSI = Very Large Scale Integration
+  - IC = ek chip par bahut saare transistors + wires
+  - 'S|Analogy: IC = poora shahar, nakhun jitni jagah mein'
+  - 'Moore ka Law: har ~2 saal mein transistors double'
+- head: IC Fabrication ke steps
+  viz: flow
+  steps:
+  - 1 Wafer banana (Si crystal)
+  - 2 Oxidation (SiO2 layer)
+  - 3 Photolithography
+  - 4 Etching
+  - 5 Doping (n / p regions)
+  - 6 Metallization (wires)
+  - 7 Testing + Packaging
+  say: 'अब देखते हैं chip बनती कैसे है। इसे pizza बनाने जैसा समझो। पहले silicon का wafer, यानी pizza base। फिर उस पर oxide की परत चढ़ाते हैं। फिर photolithography से pattern छापते हैं। फिर etching से फालतू हिस्सा काटते हैं। फिर doping करके n और p regions बनाते हैं। फिर metal की wires डालते हैं। और आखिर में testing और packaging। क्रम याद रखो: wafer, oxidation, photolithography, etching, doping, metallization, testing।'
+  lines:
+  - Silicon wafer = pizza base, upar step by step toppings
+  - 'S|Order: Wafer, Oxide, Photo, Etch, Dope, Metal, Test'
+  - 'Wafer: Czochralski method se single crystal silicon'
+  - 'Oxidation: SiO2 = insulator ki parat'
+- head: Photolithography aur Doping
+  viz: flow
+  steps:
+  - Photoresist lagao
+  - Mask se UV light daalo
+  - 'Develop: resist ghula'
+  - 'Etch: khula hissa kata'
+  - Resist strip (hatao)
+  say: 'Photolithography को stencil से spray paint करने जैसा समझो। Wafer पर photoresist लगाते हैं, mask के through UV light डालते हैं। Positive resist में जिस हिस्से पर light पड़ी, वो घुल जाता है। फिर etching से खुला हिस्सा कट जाता है, और आखिर में बचा हुआ resist हटा देते हैं। Doping दो तरीके से होती है: diffusion, यानी high temperature पर dopant अंदर फैलाना, और ion implantation, यानी dopant को गोली की तरह अंदर मारना। N type के लिए phosphorus या arsenic, और P type के लिए boron।'
+  lines:
+  - Photolithography = stencil spray painting
+  - 'Doping: Diffusion (garmi se) ya Ion implantation (goli se)'
+  - 'S|n-type: Phosphorus/Arsenic.  p-type: Boron'
+  - 'T|Positive resist: UV wala hissa ghulta hai'
+- head: VLSI Design Flow - poora map
+  viz: flow
+  steps:
+  - Specification
+  - Architecture design
+  - RTL code (Verilog/VHDL)
+  - Functional simulation
+  - Logic synthesis
+  - Floorplanning
+  - Placement
+  - Clock tree + Routing
+  - DRC / LVS + Tape-out
+  say: 'अब chip design का poora flow। इसके दो हिस्से हैं। Front-end यानी chip का दिमाग, जिसमें specification, architecture, RTL code और functional simulation आते हैं। और Back-end यानी chip का नक्शा, जिसमें synthesis के बाद floorplanning, placement, routing और आखिर में DRC, LVS और tape-out आता है। चार steps याद रखो: S, F, P, R, यानी synthesis, floorplanning, placement, routing।'
+  lines:
+  - Front-end = chip ka dimaag (logic)
+  - Back-end = chip ka naksha (physical layout)
+  - F|RTL -> Synthesis -> Floorplan -> Place -> Route
+  - 'S|Yaad: S-F-P-R = Synthesis, Floorplan, Placement, Routing'
+- head: Synthesis, Floorplan, Placement, Routing
+  say: अब चारों को शहर बसाने की analogy से समझो। Synthesis में Verilog code को gates की list में बदलते हैं, जिसे netlist कहते हैं। Floorplanning में chip पर बड़े blocks के plots तय करते हैं। Placement में हर gate की exact जगह तय होती है। और Routing में gates को wires से जोड़ते हैं, जैसे सड़कें बनाना। इस पूरे चक्कर में timing, area और power तीनों का ध्यान रखना पड़ता है।
+  lines:
+  - 'Synthesis: Verilog code -> gates ki netlist'
+  - 'Floorplan: chip par blocks ke plots decide karo'
+  - 'Placement: har gate ki exact jagah'
+  - 'Routing: gates ko wires se jodo (sadkein)'
+  - 'S|Shahar: floorplan = plots, placement = ghar, routing = sadak'
+- head: Verification - 3 tareeke
+  say: 'अब verification, यानी check करना कि chip सही बनी या नहीं। पहला, simulation: test inputs दो और output देखो, जैसे test drive। दूसरा, formal methods: बिना input दिए, math से prove करना कि design सही है, जैसे equivalence checking और model checking। तीसरा, timing और power analysis: timing में setup और hold check करते हैं, और power में dynamic और static power निकालते हैं।'
+  lines:
+  - 'Simulation: test inputs do, output dekho'
+  - 'Formal methods: math se proof (equivalence, model check)'
+  - 'Timing analysis (STA): setup + hold check'
+  - 'Power analysis: dynamic + static (leakage)'
+  - S|Simulation = test drive,  Formal = blueprint ka proof
+- head: 'Numerical 1: Maximum clock frequency'
+  say: 'पहला numerical। Clock to Q delay शून्य दशमलव पाँच nanosecond, logic delay दो nanosecond, और setup time शून्य दशमलव तीन nanosecond है। Formula: clock period, इन तीनों के जोड़ से बड़ा या बराबर होना चाहिए। जोड़ने पर दो दशमलव आठ nanosecond आता है। Frequency बराबर एक बटा दो दशमलव आठ nanosecond, यानी लगभग तीन सौ सत्तावन megahertz।'
+  lines:
+  - 'Q: Tclk-q = 0.5 ns,  Tlogic = 2.0 ns,  Tsetup = 0.3 ns'
+  - F|Tclk >= Tclk-q + Tlogic + Tsetup
+  - Tclk = 0.5 + 2.0 + 0.3 = 2.8 ns
+  - A|fmax = 1 / 2.8 ns = 357 MHz
+  - T|Setup violation = clock zyada tez ho gaya
+- head: 'Numerical 2: Dynamic power'
+  say: 'दूसरा numerical। Capacitance दो picofarad, voltage एक दशमलव दो volt, frequency पाँच सौ megahertz, और activity factor एक है। Formula: P बराबर alpha गुणा C गुणा V squared गुणा f। दो गुणा दस की power माइनस बारह, गुणा एक दशमलव चौवालीस, गुणा पाँच गुणा दस की power आठ। जवाब एक दशमलव चौवालीस milliwatt। ध्यान दो, voltage घटाने से power square में घटती है, इसलिए low power design में voltage सबसे पहले घटाते हैं।'
+  lines:
+  - 'Q: C = 2 pF,  V = 1.2 V,  f = 500 MHz,  alpha = 1'
+  - F|P = alpha x C x V^2 x f
+  - P = 2e-12 x (1.2)^2 x 500e6
+  - A|P = 1.44 mW
+  - S|V ghatao = power square mein ghatti hai
+- head: CAD tools - state of the art
+  say: अब CAD tools, यानी chip बनाने के software। Simulation के लिए ModelSim या Questa, VCS और open source Icarus Verilog। Synthesis के लिए Design Compiler, Genus और open source Yosys। Place and route के लिए Innovus, IC Compiler और open source OpenROAD। Timing signoff के लिए PrimeTime, और DRC LVS के लिए Calibre। बड़ी कंपनियाँ हैं Cadence, Synopsys और Siemens EDA। आजकल का trend है open source flow और AI से automation।
+  lines:
+  - 'Simulation: ModelSim/Questa, VCS, Icarus'
+  - 'Synthesis: Design Compiler, Genus, Yosys'
+  - 'Place + Route: Innovus, ICC2, OpenROAD'
+  - 'Signoff: PrimeTime (timing), Calibre (DRC/LVS)'
+  - 'S|Trend: open-source flow + AI se automation'
+- head: Exam mein kaise likhein
+  say: 'अब exam में कैसे लिखना है। पाँच marks के सवाल में पहले definition, फिर flow diagram, और फिर हर step की एक लाइन लिखो। Fabrication में wafer से testing तक सात steps लिखो। Design flow में front-end और back-end का diagram बनाओ। Verification में चारों तरीके लिखो: simulation, formal, timing और power। Numerical में formula, substitution और unit ज़रूर लिखो।'
+  lines:
+  - '5 marks: Definition + Flow diagram + har step ki 1 line'
+  - 'Fabrication: 7 steps (Wafer se Testing tak)'
+  - 'Design flow: Front-end + Back-end diagram'
+  - 'Verification: simulation, formal, timing, power'
+  - 'S|Numerical: formula + substitution + UNIT'
+- head: Teri baari! Video pause karo
+  pause: 8
+  say: 'अब तुम्हारी बारी। पॉज़ करो और ये हल करो। एक: Tclk to Q शून्य दशमलव पाँच, logic delay तीन दशमलव दो, setup शून्य दशमलव तीन nanosecond है, maximum frequency निकालो। दो: C एक picofarad, V एक volt, f एक gigahertz, alpha एक, तो dynamic power क्या होगी। तीन: back-end के चार steps क्रम से बताओ।'
+  lines:
+  - 'Q|1) Tclk-q 0.5, Tlogic 3.2, Tsetup 0.3 ns : fmax?'
+  - 'Q|2) C = 1 pF, V = 1 V, f = 1 GHz : P?'
+  - Q|3) Back-end ke 4 steps order mein?
+- head: Answers
+  say: 'जवाब। एक: Tclk बराबर चार nanosecond, इसलिए fmax दो सौ पचास megahertz। दो: P बराबर एक पिको गुणा एक गुणा एक गीगा, यानी एक milliwatt। तीन: synthesis, floorplanning, placement, और routing। अगर तीनों सही आए, तो Unit 5 पक्का!'
+  lines:
+  - A|1) Tclk = 4.0 ns  ->  fmax = 250 MHz
+  - A|2) P = 1e-12 x 1 x 1e9 = 1 mW
+  - A|3) Synthesis -> Floorplan -> Placement -> Routing

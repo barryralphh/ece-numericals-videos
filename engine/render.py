@@ -96,6 +96,24 @@ def viz(d, kind, sc, t):
             ph = hh * (base - y0 - 40) * eo((t - 0.3 - 0.25 * k) / 0.8)
             d.rectangle([bx - 14, base - ph, bx + 14, base], fill=C['green'])
             d.text((bx - font(18).getlength(lab) / 2, base + 8), lab, font=font(18), fill=C['white'])
+    elif kind == 'flow':
+        steps = sc.get('steps', [])
+        m = max(1, len(steps))
+        gap = 9
+        bh = min(54, int((y1 - y0 - 20 - gap * (m - 1)) / m))
+        yy = y0 + 10
+        for k, s in enumerate(steps):
+            e = eo((t - 0.5 - 0.55 * k) / 0.5)
+            if e > 0:
+                col = [C['cyan'], C['green'], C['yellow'], C['orange']][k % 4]
+                bx0, bx1 = x0 + 20, x1 - 20
+                d.rounded_rectangle([bx0, yy, bx1, yy + bh], radius=10, outline=lerp(BOXBG, col, e), width=3, fill=lerp(BOXBG, col, 0.12 * e))
+                ff = fit(s, bx1 - bx0 - 24, 22, True)
+                d.text((bx0 + 12, yy + bh // 2 - 13), s, font=ff, fill=lerp(BOXBG, C['white'], e))
+            if k < m - 1 and e > 0.8:
+                ax = (x0 + x1) // 2
+                d.polygon([(ax - 7, yy + bh + 1), (ax + 7, yy + bh + 1), (ax, yy + bh + gap - 1)], fill=C['dim'])
+            yy += bh + gap
 
 def frame(spec, sc, i, ns, lines, t, dur, gt, total):
     im = BG.copy()
